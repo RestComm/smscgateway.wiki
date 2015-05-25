@@ -89,7 +89,34 @@ with
 
 7) download and compile SIP RA https://code.google.com/p/jain-slee.sip/ last version
  * git clone https://code.google.com/p/jain-slee.sip/
- * cd jain-slee.sip/resources/sip11
+ * comment out all modules excluding "resources/sip11" (the first one) from "jain-slee.sip/pom.xml"
+{{{Replace}}}
+{{{
+	<modules>
+		<module>resources/sip11</module>
+		<module>enablers/sip-publication-client</module>
+		<module>enablers/sip-subscription-client</module>
+		<module>examples/sip-b2bua</module>			
+		<module>examples/sip-uas</module>			
+		<module>examples/sip-jdbc-registrar</module>			
+		<module>examples/sip-wake-up</module>
+	</modules>
+}}}
+{{{with}}}
+{{{
+	<modules>
+		<module>resources/sip11</module>
+<!--
+		<module>enablers/sip-publication-client</module>
+		<module>enablers/sip-subscription-client</module>
+		<module>examples/sip-b2bua</module>			
+		<module>examples/sip-uas</module>			
+		<module>examples/sip-jdbc-registrar</module>			
+		<module>examples/sip-wake-up</module>
+-->
+	</modules>
+}}}
+ * cd jain-slee.sip
  * mvn clean install -Dmaven.test.skip=true
  * cd ../../..
 
