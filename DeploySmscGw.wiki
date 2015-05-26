@@ -90,7 +90,7 @@ with
 7) download and compile SIP RA https://code.google.com/p/jain-slee.sip/ last version
  * git clone https://code.google.com/p/jain-slee.sip/
  * comment out all modules excluding "resources/sip11" (the first one) from "jain-slee.sip/pom.xml"
-{{{Replace}}}
+{{{replace}}}
 {{{
 	<modules>
 		<module>resources/sip11</module>
@@ -125,7 +125,32 @@ with
  * cd smscgateway
  * mvn clean install -Dmaven.test.skip=true
 
-9) run SMSC by the commands:
+9) if you need of CDR's generating you need to update jboss/server/default/conf/jboss-log4j.xml by adding there two extra sections for logging like following:
+{{{
+	<appender name="CDR" class="org.jboss.logging.appender.DailyRollingFileAppender"> 
+	    <errorHandler class="org.jboss.logging.util.OnlyOnceErrorHandler"/> 
+	    <param name="File" value="${jboss.server.home.dir}/log/cdr.log"/> 
+	    <param name="Append" value="true"/> 
+	    <param name="MaxFileSize" value="500KB"/>
+	    <param name="MaxBackupIndex" value="1"/>
+	    <param name="Threshold" value="DEBUG"/>
+
+	    <param name="DatePattern" value="'.'yyyy-MM-dd"/>
+
+	    <layout class="org.apache.log4j.PatternLayout"> 
+		<param name="ConversionPattern" value="%d %-5p [%c] %m%n"/> 
+	    </layout> 
+	</appender> 
+}}}
+and
+{{{
+	<category name="org.mobicents.smsc.library.CdrGenerator" additivity="false"> 
+	    <priority value="DEBUG" /> 
+	    <appender-ref ref="CDR"/> 
+	</category> 
+}}}
+
+10) run SMSC by the commands:
  * for linux:
   * export JBOSS_HOME=/<...>/jboss
   * cd <...>/jboss/bin
@@ -135,7 +160,7 @@ with
   * cd <...>/jboss/bin
   * run
 
-10) configuring of SMSC GW for a simple test:
+11) configuring of SMSC GW for a simple test:
  * a) run CLI interface
   * for linux:
    * cd <...>/jboss/bin
@@ -151,7 +176,7 @@ with
  * d) configure SIP connector that will accept messages for the number 5555
   * smsc sip modify SIP cluster-name cluster host 127.0.0.1 port 5065 routing-ton -1 routing-npi -1 routing-range 5555 counters-enabled false
 
-11) run any SMPP utility you wish to connect to SMSC (as systemId and password == test (port is 2776)).
+12) run any SMPP utility you wish to connect to SMSC (as systemId and password == test (port is 2776)).
 You can run a provided Mobicents SMPP Simulator. To run it:
 for linux:
  * cd <folder where we have cloned Mobicents SMSC GW>/smscgateway/tools/smpp-simulator/bootstrap/target/simulator-smpp/bin
@@ -161,7 +186,7 @@ for linux:
   * run
 Then the GUI application is opened. We can use default SMPP Simulator's settings for connecting to SMSC GW (as it has been configured at the previous step). Then press "Run test" button - "Start a sesion" button. SMPP Simulator will connect to SMSC GW.
 
-12) run any SIP phone that supports messaging, For example Linphone. 
+13) run any SIP phone that supports messaging, For example Linphone. 
 Configure it so it listern 5065 port for incoming SIP requests. SMSC GW by default listern port 5060. Use the following SIP address for sending messages to SMSC GW: "sip:6666@127.0.0.1:5060"
 
-13) now you can send a message from SMPP Simulator to SIP Phone (press "Submit a message" button at SMPP Simulator) or send a message from SIP phone to SMPP Simulator.
+14) now you can send a message from SMPP Simulator to SIP Phone (press "Submit a message" button at SMPP Simulator) or send a message from SIP phone to SMPP Simulator.
