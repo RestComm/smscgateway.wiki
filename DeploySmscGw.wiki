@@ -36,7 +36,7 @@ with
  * mvn clean install -Dmaven.test.skip=true
  * cd ..
 
-4) download and compile sctp library https://code.google.com/p/jasn version "release-2.0.2.FINAL"
+4) download and compile asn library https://code.google.com/p/jasn version "release-2.0.2.FINAL"
  * git clone https://code.google.com/p/jasn
  * cd jasn
  * git checkout release-2.0.2.FINAL
@@ -89,6 +89,7 @@ with
 
 7) download and compile SIP RA https://code.google.com/p/jain-slee.sip/ last version
  * git clone https://code.google.com/p/jain-slee.sip/
+ * cd jain-slee.sip
  * comment out all modules excluding "resources/sip11" (the first one) from "jain-slee.sip/pom.xml"
 {{{replace}}}
 {{{
@@ -116,9 +117,8 @@ with
 -->
 	</modules>
 }}}
- * cd jain-slee.sip
  * mvn clean install -Dmaven.test.skip=true
- * cd ../../..
+ * cd ..
 
 8) clone the last version of SMSC project https://code.google.com/p/smscgateway/ master branch:
  * git clone https://code.google.com/p/smscgateway/
