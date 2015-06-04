@@ -144,7 +144,7 @@ with
 }}}
 and
 {{{
-	<category name="org.mobicents.smsc.library.CdrGenerator" additivity="false"> 
+	<category name="org.mobicents.smsc.domain.library.CdrGenerator" additivity="false"> 
 	    <priority value="DEBUG" /> 
 	    <appender-ref ref="CDR"/> 
 	</category> 
