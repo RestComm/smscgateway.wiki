@@ -4,9 +4,7 @@ I will explain here how to download and deploy Mobicents SMSC GW.
 
 NOTE : Mobicents SMSC is under AGPL License.
 
-
 = Details =
-
 
 1) We need to download and compile last JAIN SLEE (how to do it - see at site of the project): https://github.com/Mobicents/jain-slee
 At the end of this procedure we will have JBOSS server with deployed there JAIN-SLEE.
