@@ -34,4 +34,6 @@ Click Start, wait for M3UA up
 
 Fill some data and click "send MoFW" or "send AlertServiceCenter"
 
+Check with Wireshark to see messages flow 
+
 More test is in SMSC doc Chapter 4
