@@ -1,3 +1,4 @@
+# This is old and outdate - Just use it for reference
 = Introduction =
 
 I will explain here how to download and deploy Mobicents SMSC GW.
